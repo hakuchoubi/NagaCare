@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NagaCare — Community Care, Diary & Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="NagaCare Home">
+        <span class="brand-badge">NC</span>
+        <span class="brand-name">Naga<span>Care</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#diary">Diary for All</a>
+        <a href="#weather">Weather</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="navUserBadge" class="user-pill hidden"></span>
+        <button id="openLoginBtn" type="button" class="btn btn-primary btn-sm">Sign in with Gmail</button>
+        <button id="logoutBtn" type="button" class="btn btn-outline btn-sm hidden">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Naga City Community Companion</span>
+          <h1>Care for your mind, words, and daily weather.</h1>
+          <p class="hero-subtitle">
+            <strong>NagaCare</strong> brings together a personal <strong>Diary for All</strong> with vocabulary growth and
+            <strong>Merriam-Webster</strong> lookups, alongside a live <strong>Geolocation Weather Report</strong> tailored to your
+            surroundings and Naga City.
+          </p>
+          <div class="hero-cta">
+            <a href="#diary" class="btn btn-primary">Open Diary for All</a>
+            <a href="#weather" class="btn btn-secondary">Check Weather</a>
+          </div>
+          <p id="authStatusBanner" class="status-note">
+            Not signed in — entries stay in this browser until you sign in with a <code>@gmail.com</code> account.
+          </p>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick Overview">
+          <div class="mini-stat">
+            <span class="mini-label">Active Account</span>
+            <strong id="heroAccountLabel">Guest (Local Only)</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Dictionary</span>
+            <strong>Merriam-Webster</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Default Hub</span>
+            <strong>Naga City, PH</strong>
+          </div>
+          <p class="mini-caption">
+            Double-click any word inside your diary to inspect its definition and expand your vocabulary effortlessly.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for Everyday Clarity</h2>
+          <p>Three focused tools designed to work smoothly across phones, tablets, and desktops.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Gmail Account Session</h3>
+            <p>
+              Sign in with your Gmail address to link saved diary entries to your account profile in browser storage,
+              making personal writing organized and easy to revisit.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Diary for All + Merriam-Webster</h3>
+            <p>
+              Write freely, track word counts, pick curated vocabulary words, and look up definitions via Merriam-Webster
+              without losing your place.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Geolocation Weather Report</h3>
+            <p>
+              Uses browser geolocation to fetch live weather conditions, temperature, wind, and humidity—with an instant
+              fallback to Naga City.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diary for All & Merriam-Webster Lookup -->
+    <section id="diary" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Diary for All</h2>
+          <p>Reflect on your day, practice expressive vocabulary, and look up words with Merriam-Webster.</p>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Diary Editor Column -->
+          <div class="card diary-panel">
+            <div class="panel-top">
+              <div>
+                <h3 id="diaryAccountTitle">Personal Journal</h3>
+                <p id="diarySyncInfo" class="muted">Saving to local browser storage for Guest</p>
+              </div>
+              <span id="wordCountBadge" class="badge">0 words</span>
+            </div>
+
+            <div id="editingBanner" class="editing-banner hidden" role="status">
+              <span>Editing an existing entry. Saving will update it in place.</span>
+              <button id="cancelEditBtn" type="button" class="btn btn-outline btn-sm">Cancel Edit</button>
+            </div>
+
+            <label for="diaryTitle" class="field-label">Entry Title</label>
+            <input
+              id="diaryTitle"
+              type="text"
+              class="input"
+              placeholder="e.g., Morning walk near Plaza Quince Martires..."
+            />
+
+            <label for="diaryTextarea" class="field-label">Your Entry (double-click any word to look it up)</label>
+            <textarea
+              id="diaryTextarea"
+              rows="8"
+              class="textarea"
+              placeholder="Write your thoughts here. Try double-clicking a word to check its Merriam-Webster definition..."
+            ></textarea>
+
+            <div class="panel-actions">
+              <button id="saveEntryBtn" type="button" class="btn btn-primary">Save Diary Entry</button>
+              <button id="clearEntryBtn" type="button" class="btn btn-outline">Clear Draft</button>
+            </div>
+            <p id="diaryFeedback" class="feedback-text" role="status" aria-live="polite"></p>
+
+            <div class="saved-entries-box">
+              <h4>Saved Entries</h4>
+              <ul id="savedEntriesList" class="entry-list">
+                <li class="muted">No saved entries yet.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Merriam-Webster Dictionary Column -->
+          <aside class="card dict-panel" aria-label="Merriam-Webster Dictionary Lookup">
+            <div class="panel-top">
+              <div>
+                <h3>Merriam-Webster Lookup</h3>
+                <p class="muted">Search vocabulary or double-click a diary word</p>
+              </div>
+              <a
+                id="mwExternalLink"
+                href="https://www.merriam-webster.com/dictionary/serendipity"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm"
+              >
+                MW.com ↗
+              </a>
+            </div>
+
+            <form id="dictForm" class="search-row">
+              <label for="dictInput" class="sr-only">Look up a word</label>
+              <input
+                id="dictInput"
+                type="text"
+                class="input"
+                placeholder="Enter a word (e.g., resilience)"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary btn-sm">Define</button>
+            </form>
+
+            <div class="vocab-chips" aria-label="Vocabulary suggestions">
+              <button type="button" class="chip" data-word="resilience">resilience</button>
+              <button type="button" class="chip" data-word="tranquil">tranquil</button>
+              <button type="button" class="chip" data-word="eloquent">eloquent</button>
+              <button type="button" class="chip" data-word="perseverance">perseverance</button>
+            </div>
+
+            <div id="dictResult" class="dict-result">
+              <div class="dict-header">
+                <strong id="dictWordTitle">resilience</strong>
+                <span id="dictPos" class="pos-tag">noun</span>
+              </div>
+              <p id="dictDefinition" class="dict-def">
+                The capability of a strained body to recover its size and shape after deformation; an ability to recover
+                from or adjust easily to misfortune or change.
+              </p>
+              <p id="dictExample" class="dict-example">
+                “Community resilience shines through when neighbors support one another.”
+              </p>
+              <button id="insertWordBtn" type="button" class="btn btn-secondary btn-sm full-width">
+                + Insert Word into Diary
+              </button>
+            </div>
+
+            <details class="api-details">
+              <summary>Optional Merriam-Webster Collegiate API Key</summary>
+              <p class="muted small-text">
+                Uses built-in definitions by default. Add a free key from <code>dictionaryapi.com</code> for live API
+                lookups.
+              </p>
+              <div class="api-row">
+                <input
+                  id="mwApiKeyInput"
+                  type="password"
+                  class="input input-sm"
+                  placeholder="Paste Collegiate API key"
+                />
+                <button id="saveApiKeyBtn" type="button" class="btn btn-outline btn-sm">Save Key</button>
+              </div>
+              <p id="apiKeyStatus" class="muted small-text"></p>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Geolocation Weather Report -->
+    <section id="weather" class="section">
+      <div class="container">
+        <div class="section-head weather-head">
+          <div>
+            <h2>Weather Report</h2>
+            <p>Reads your device location when permitted, or defaults to Naga City, Philippines.</p>
+          </div>
+          <div class="weather-controls">
+            <button id="locateWeatherBtn" type="button" class="btn btn-primary btn-sm">Use My Location</button>
+            <button id="nagaWeatherBtn" type="button" class="btn btn-outline btn-sm">Naga City Default</button>
+          </div>
+        </div>
+
+        <div class="card weather-card">
+          <div class="weather-main">
+            <div>
+              <span class="eyebrow">Current Forecast</span>
+              <h3 id="weatherLocation">Naga City, Camarines Sur (Default)</h3>
+              <p id="weatherCondition" class="muted">Loading weather data...</p>
+            </div>
+            <div id="weatherTemp" class="temp-readout">--°C</div>
+          </div>
+
+          <div class="weather-metrics">
+            <div class="metric">
+              <span class="metric-label">Humidity</span>
+              <strong id="weatherHumidity">--%</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Wind Speed</span>
+              <strong id="weatherWind">-- km/h</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Coordinates</span>
+              <strong id="weatherCoords">13.6218, 123.1948</strong>
+            </div>
+          </div>
+
+          <p id="weatherNote" class="status-note">
+            Tip: Allow location access in your browser prompt to view local weather for your current position.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>NagaCare</strong> — Personal reflection, vocabulary growth, and weather awareness.</p>
+      <p class="muted small-text">Dictionary links connect to Merriam-Webster; forecast data via Open-Meteo.</p>
+    </div>
+  </footer>
+
+  <!-- Gmail Sign-In Modal -->
+  <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-backdrop" id="closeLoginBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="loginModalTitle">Sign in with Gmail</h3>
+        <button id="closeLoginBtn" type="button" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <p class="muted small-text">
+        Enter a <code>@gmail.com</code> address to link your diary entries to this account in your browser.
+      </p>
+
+      <form id="loginForm">
+        <label for="gmailInput" class="field-label">Gmail Address</label>
+        <input
+          id="gmailInput"
+          type="email"
+          class="input"
+          placeholder="yourname@gmail.com"
+          required
+        />
+        <p id="loginError" class="error-text hidden"></p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary full-width">Continue with Gmail</button>
+          <button id="demoLoginBtn" type="button" class="btn btn-outline full-width">
+            Use Demo Account (nagacare.user@gmail.com)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
